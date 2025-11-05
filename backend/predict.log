@@ -1,0 +1,505 @@
+2025-10-31 21:16:58,672 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 21:16:58,691 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 21:16:58,691 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 21:21:14,362 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 21:21:14,384 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 21:21:14,384 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 21:24:32,596 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 21:24:32,610 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 21:24:32,610 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 21:32:57,706 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 21:32:57,737 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 21:32:57,737 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 21:39:25,225 - INFO - 127.0.0.1 - - [31/Oct/2025 21:39:25] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 21:39:25,453 - INFO - Received request to /predict
+2025-10-31 21:39:25,454 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.02', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 21:39:25,458 - ERROR - Error during prediction
+Traceback (most recent call last):
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 152, in predict
+    X = preprocess_input(data)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 137, in preprocess_input
+    X_scaled = scaler.transform(X)
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\utils\_set_output.py", line 316, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\preprocessing\_data.py", line 1075, in transform
+    X = validate_data(
+        self,
+    ...<6 lines>...
+        ensure_all_finite="allow-nan",
+    )
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\utils\validation.py", line 2975, in validate_data
+    _check_n_features(_estimator, X, reset=reset)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\utils\validation.py", line 2839, in _check_n_features
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: X has 12 features, but StandardScaler is expecting 13 features as input.
+2025-10-31 21:39:25,466 - INFO - 127.0.0.1 - - [31/Oct/2025 21:39:25] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2025-10-31 21:51:32,855 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 21:51:32,880 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 21:51:32,880 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 21:52:43,287 - INFO - 127.0.0.1 - - [31/Oct/2025 21:52:43] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 21:52:43,291 - INFO - Received request to /predict
+2025-10-31 21:52:43,292 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.02', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 21:52:43,294 - ERROR - Error during prediction
+Traceback (most recent call last):
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 152, in predict
+    X = preprocess_input(data)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 137, in preprocess_input
+    X_scaled = scaler.transform(X)
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\utils\_set_output.py", line 316, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\preprocessing\_data.py", line 1075, in transform
+    X = validate_data(
+        self,
+    ...<6 lines>...
+        ensure_all_finite="allow-nan",
+    )
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\utils\validation.py", line 2975, in validate_data
+    _check_n_features(_estimator, X, reset=reset)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\utils\validation.py", line 2839, in _check_n_features
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: X has 12 features, but StandardScaler is expecting 13 features as input.
+2025-10-31 21:52:43,298 - INFO - 127.0.0.1 - - [31/Oct/2025 21:52:43] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2025-10-31 21:56:34,536 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 21:56:34,612 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 21:56:34,612 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 21:56:34,614 - INFO -  * Restarting with stat
+2025-10-31 21:56:36,595 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 21:56:36,631 - WARNING -  * Debugger is active!
+2025-10-31 21:56:36,637 - INFO -  * Debugger PIN: 318-428-465
+2025-10-31 21:56:49,538 - INFO -  * Detected change in 'C:\\projects\\cyber-threat-detection-machine-learning-project\\backend\\predict.py', reloading
+2025-10-31 21:56:49,898 - INFO -  * Restarting with stat
+2025-10-31 21:56:52,307 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 21:56:58,721 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 21:56:58,744 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 21:56:58,744 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 21:58:47,271 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 21:58:47,298 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 21:58:47,298 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 21:59:31,791 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 21:59:31,821 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 21:59:31,821 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 22:01:14,182 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 22:01:14,209 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 22:01:14,209 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 22:16:27,511 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 22:16:27,534 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 22:16:27,534 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 22:17:43,906 - INFO - 127.0.0.1 - - [31/Oct/2025 22:17:43] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 22:17:43,910 - INFO - Received request to /predict
+2025-10-31 22:17:43,911 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.02', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 22:17:43,914 - ERROR - Error during prediction
+Traceback (most recent call last):
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 158, in predict
+    X = preprocess_input(data)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 141, in preprocess_input
+    X_scaled = scaler.transform(X)
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\utils\_set_output.py", line 316, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\preprocessing\_data.py", line 1075, in transform
+    X = validate_data(
+        self,
+    ...<6 lines>...
+        ensure_all_finite="allow-nan",
+    )
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\utils\validation.py", line 2975, in validate_data
+    _check_n_features(_estimator, X, reset=reset)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\utils\validation.py", line 2839, in _check_n_features
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: X has 12 features, but StandardScaler is expecting 13 features as input.
+2025-10-31 22:17:43,920 - INFO - 127.0.0.1 - - [31/Oct/2025 22:17:43] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2025-10-31 22:24:03,607 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 22:24:03,641 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 22:24:03,642 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 22:31:19,849 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 22:31:19,877 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 22:31:19,878 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 22:32:31,071 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 22:32:31,097 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 22:32:31,098 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 22:33:24,054 - INFO - 127.0.0.1 - - [31/Oct/2025 22:33:24] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 22:33:24,058 - INFO - Received request to /predict
+2025-10-31 22:33:24,059 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.02', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 22:33:24,061 - ERROR - Error during prediction
+Traceback (most recent call last):
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 158, in predict
+    X = preprocess_input(data)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 141, in preprocess_input
+    X_scaled = scaler.transform(X)
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\utils\_set_output.py", line 316, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\preprocessing\_data.py", line 1075, in transform
+    X = validate_data(
+        self,
+    ...<6 lines>...
+        ensure_all_finite="allow-nan",
+    )
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\utils\validation.py", line 2975, in validate_data
+    _check_n_features(_estimator, X, reset=reset)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KEERTHI\AppData\Roaming\Python\Python313\site-packages\sklearn\utils\validation.py", line 2839, in _check_n_features
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: X has 12 features, but StandardScaler is expecting 13 features as input.
+2025-10-31 22:33:24,065 - INFO - 127.0.0.1 - - [31/Oct/2025 22:33:24] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2025-10-31 22:39:20,780 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 22:39:20,797 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 22:39:20,798 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 22:43:41,348 - INFO - 127.0.0.1 - - [31/Oct/2025 22:43:41] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 22:43:41,353 - INFO - Received request to /predict
+2025-10-31 22:43:41,353 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.02', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 22:43:41,383 - ERROR - Error during prediction
+Traceback (most recent call last):
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 158, in predict
+    X = preprocess_input(data)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 141, in preprocess_input
+    X_scaled = scaler.transform(X)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\venv\Lib\site-packages\sklearn\utils\_set_output.py", line 316, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\venv\Lib\site-packages\sklearn\preprocessing\_data.py", line 1075, in transform
+    X = validate_data(
+        self,
+    ...<6 lines>...
+        ensure_all_finite="allow-nan",
+    )
+  File "C:\projects\cyber-threat-detection-machine-learning-project\venv\Lib\site-packages\sklearn\utils\validation.py", line 2975, in validate_data
+    _check_n_features(_estimator, X, reset=reset)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projects\cyber-threat-detection-machine-learning-project\venv\Lib\site-packages\sklearn\utils\validation.py", line 2839, in _check_n_features
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: X has 12 features, but StandardScaler is expecting 13 features as input.
+2025-10-31 22:43:41,390 - INFO - 127.0.0.1 - - [31/Oct/2025 22:43:41] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2025-10-31 22:54:45,179 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 22:54:45,198 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 22:54:45,199 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 22:56:02,409 - INFO - 127.0.0.1 - - [31/Oct/2025 22:56:02] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 22:56:02,414 - INFO - Received request to /predict
+2025-10-31 22:56:02,414 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.02', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 22:56:02,443 - ERROR - Error during prediction
+Traceback (most recent call last):
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 164, in predict
+    X = preprocess_input(data)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 146, in preprocess_input
+    X_scaled = scaler.transform(input_df)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\venv\Lib\site-packages\sklearn\utils\_set_output.py", line 316, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\venv\Lib\site-packages\sklearn\preprocessing\_data.py", line 1075, in transform
+    X = validate_data(
+        self,
+    ...<6 lines>...
+        ensure_all_finite="allow-nan",
+    )
+  File "C:\projects\cyber-threat-detection-machine-learning-project\venv\Lib\site-packages\sklearn\utils\validation.py", line 2929, in validate_data
+    _check_feature_names(_estimator, X, reset=reset)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projects\cyber-threat-detection-machine-learning-project\venv\Lib\site-packages\sklearn\utils\validation.py", line 2787, in _check_feature_names
+    raise ValueError(message)
+ValueError: The feature names should match those that were passed during fit.
+Feature names unseen at fit time:
+- attack_type
+- duration
+Feature names seen at fit time, yet now missing:
+- avg_packet_size
+- bwd_header_length
+- fwd_header_length
+
+2025-10-31 22:56:02,454 - INFO - 127.0.0.1 - - [31/Oct/2025 22:56:02] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2025-10-31 23:04:25,906 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 23:04:25,923 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 23:04:25,924 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 23:05:56,626 - INFO - 127.0.0.1 - - [31/Oct/2025 23:05:56] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 23:05:56,630 - INFO - Received request to /predict
+2025-10-31 23:05:56,631 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.02', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:05:56,640 - ERROR - Error during prediction
+Traceback (most recent call last):
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 171, in predict
+    X = preprocess_input(data)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\backend\predict.py", line 153, in preprocess_input
+    X_scaled = scaler.transform(input_df)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\venv\Lib\site-packages\sklearn\utils\_set_output.py", line 316, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+  File "C:\projects\cyber-threat-detection-machine-learning-project\venv\Lib\site-packages\sklearn\preprocessing\_data.py", line 1075, in transform
+    X = validate_data(
+        self,
+    ...<6 lines>...
+        ensure_all_finite="allow-nan",
+    )
+  File "C:\projects\cyber-threat-detection-machine-learning-project\venv\Lib\site-packages\sklearn\utils\validation.py", line 2929, in validate_data
+    _check_feature_names(_estimator, X, reset=reset)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\projects\cyber-threat-detection-machine-learning-project\venv\Lib\site-packages\sklearn\utils\validation.py", line 2787, in _check_feature_names
+    raise ValueError(message)
+ValueError: The feature names should match those that were passed during fit.
+Feature names unseen at fit time:
+- attack_type
+- duration
+
+2025-10-31 23:05:56,646 - INFO - 127.0.0.1 - - [31/Oct/2025 23:05:56] "[35m[1mPOST /predict HTTP/1.1[0m" 500 -
+2025-10-31 23:10:54,820 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 23:10:54,841 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 23:10:54,841 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 23:11:48,725 - INFO - 127.0.0.1 - - [31/Oct/2025 23:11:48] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 23:11:48,731 - INFO - Received request to /predict
+2025-10-31 23:11:48,731 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.02', 'source_port': '443', 'destination_port': '5567', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:11:48,734 - INFO - Processed features (scaled): [[60.0, 0.02, 443.0, 5567.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 0.0]]
+2025-10-31 23:11:48,767 - INFO - Prediction response: {'prediction': '1', 'type': 'Attack Detected (1)', 'probability': 1.0}
+2025-10-31 23:11:48,768 - INFO - 127.0.0.1 - - [31/Oct/2025 23:11:48] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:39:20,032 - INFO - Loaded model and preprocessing objects successfully.
+2025-10-31 23:39:20,050 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-10-31 23:39:20,050 - INFO - [33mPress CTRL+C to quit[0m
+2025-10-31 23:40:30,444 - INFO - 127.0.0.1 - - [31/Oct/2025 23:40:30] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 23:40:30,449 - INFO - Received request to /predict
+2025-10-31 23:40:30,449 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.02', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:40:30,452 - INFO - Processed features (scaled): [[60.0, 0.02, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 2.0]]
+2025-10-31 23:40:30,456 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-10-31 23:40:30,456 - INFO - 127.0.0.1 - - [31/Oct/2025 23:40:30] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:45:30,774 - INFO - 127.0.0.1 - - [31/Oct/2025 23:45:30] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 23:45:30,778 - INFO - Received request to /predict
+2025-10-31 23:45:30,778 - INFO - Request JSON: {'packet_length': '500', 'duration': '0.005', 'source_port': '80', 'destination_port': '443', 'bytes_sent': '200000', 'bytes_received': '150000', 'flow_packets': '10000', 'total_fwd_packets': '500', 'total_bwd_packets': '400', 'sub_flow_fwd_bytes': '400000', 'sub_flow_bwd_bytes': '380000', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:45:30,782 - INFO - Processed features (scaled): [[500.0, 0.005, 80.0, 443.0, 200000.0, 150000.0, 10000.0, 500.0, 400.0, 400000.0, 380000.0, 2.0]]
+2025-10-31 23:45:30,784 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:45:30,784 - INFO - 127.0.0.1 - - [31/Oct/2025 23:45:30] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:46:57,357 - INFO - 127.0.0.1 - - [31/Oct/2025 23:46:57] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 23:46:57,360 - INFO - Received request to /predict
+2025-10-31 23:46:57,361 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:46:57,488 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 2.0]]
+2025-10-31 23:46:57,517 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:46:57,518 - INFO - 127.0.0.1 - - [31/Oct/2025 23:46:57] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:47:01,154 - INFO - Received request to /predict
+2025-10-31 23:47:01,154 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:47:01,157 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 2.0]]
+2025-10-31 23:47:01,160 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:47:01,161 - INFO - 127.0.0.1 - - [31/Oct/2025 23:47:01] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:47:07,700 - INFO - 127.0.0.1 - - [31/Oct/2025 23:47:07] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 23:47:07,703 - INFO - Received request to /predict
+2025-10-31 23:47:07,703 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:47:07,707 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 2.0]]
+2025-10-31 23:47:07,709 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:47:07,710 - INFO - 127.0.0.1 - - [31/Oct/2025 23:47:07] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:47:08,750 - INFO - Received request to /predict
+2025-10-31 23:47:08,751 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:47:08,755 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 2.0]]
+2025-10-31 23:47:08,758 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:47:08,758 - INFO - 127.0.0.1 - - [31/Oct/2025 23:47:08] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:47:09,498 - INFO - Received request to /predict
+2025-10-31 23:47:09,499 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:47:09,502 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 2.0]]
+2025-10-31 23:47:09,504 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:47:09,506 - INFO - 127.0.0.1 - - [31/Oct/2025 23:47:09] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:47:09,714 - INFO - Received request to /predict
+2025-10-31 23:47:09,714 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:47:09,717 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 2.0]]
+2025-10-31 23:47:09,720 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:47:09,720 - INFO - 127.0.0.1 - - [31/Oct/2025 23:47:09] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:47:13,585 - INFO - 127.0.0.1 - - [31/Oct/2025 23:47:13] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 23:47:13,589 - INFO - Received request to /predict
+2025-10-31 23:47:13,590 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:47:13,595 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 2.0]]
+2025-10-31 23:47:13,597 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:47:13,598 - INFO - 127.0.0.1 - - [31/Oct/2025 23:47:13] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:48:03,479 - INFO - 127.0.0.1 - - [31/Oct/2025 23:48:03] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 23:48:03,483 - INFO - Received request to /predict
+2025-10-31 23:48:03,483 - INFO - Request JSON: {'packet_length': '120', 'duration': '0.15', 'source_port': '22', 'destination_port': '8080', 'bytes_sent': '15000', 'bytes_received': '2000', 'flow_packets': '300', 'total_fwd_packets': '50', 'total_bwd_packets': '10', 'sub_flow_fwd_bytes': '40000', 'sub_flow_bwd_bytes': '5000', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:48:03,487 - INFO - Processed features (scaled): [[120.0, 0.15, 22.0, 8080.0, 15000.0, 2000.0, 300.0, 50.0, 10.0, 40000.0, 5000.0, 2.0]]
+2025-10-31 23:48:03,488 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-10-31 23:48:03,490 - INFO - 127.0.0.1 - - [31/Oct/2025 23:48:03] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:49:23,203 - INFO - 127.0.0.1 - - [31/Oct/2025 23:49:23] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 23:49:23,206 - INFO - Received request to /predict
+2025-10-31 23:49:23,206 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:49:23,210 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 2.0]]
+2025-10-31 23:49:23,212 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:49:23,213 - INFO - 127.0.0.1 - - [31/Oct/2025 23:49:23] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:49:29,428 - INFO - 127.0.0.1 - - [31/Oct/2025 23:49:29] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 23:49:29,432 - INFO - Received request to /predict
+2025-10-31 23:49:29,432 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:49:29,435 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 2.0]]
+2025-10-31 23:49:29,438 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:49:29,438 - INFO - 127.0.0.1 - - [31/Oct/2025 23:49:29] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:49:30,481 - INFO - Received request to /predict
+2025-10-31 23:49:30,481 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:49:30,484 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 2.0]]
+2025-10-31 23:49:30,488 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:49:30,488 - INFO - 127.0.0.1 - - [31/Oct/2025 23:49:30] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:49:34,093 - INFO - Received request to /predict
+2025-10-31 23:49:34,093 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Ransomware', 'label': ''}
+2025-10-31 23:49:34,096 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 3.0]]
+2025-10-31 23:49:34,098 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:49:34,099 - INFO - 127.0.0.1 - - [31/Oct/2025 23:49:34] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:49:39,472 - INFO - 127.0.0.1 - - [31/Oct/2025 23:49:39] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 23:49:39,475 - INFO - Received request to /predict
+2025-10-31 23:49:39,475 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Normal', 'label': ''}
+2025-10-31 23:49:39,479 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 2.0]]
+2025-10-31 23:49:39,484 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:49:39,484 - INFO - 127.0.0.1 - - [31/Oct/2025 23:49:39] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:49:42,826 - INFO - Received request to /predict
+2025-10-31 23:49:42,826 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'Brute Force', 'label': ''}
+2025-10-31 23:49:42,828 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 0.0]]
+2025-10-31 23:49:42,830 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:49:42,831 - INFO - 127.0.0.1 - - [31/Oct/2025 23:49:42] "POST /predict HTTP/1.1" 200 -
+2025-10-31 23:49:45,907 - INFO - 127.0.0.1 - - [31/Oct/2025 23:49:45] "OPTIONS /predict HTTP/1.1" 200 -
+2025-10-31 23:49:45,911 - INFO - Received request to /predict
+2025-10-31 23:49:45,911 - INFO - Request JSON: {'packet_length': '50', 'duration': '0.001', 'source_port': '22', 'destination_port': '21', 'bytes_sent': '500', 'bytes_received': '20', 'flow_packets': '5000', 'total_fwd_packets': '20', 'total_bwd_packets': '5', 'sub_flow_fwd_bytes': '1000', 'sub_flow_bwd_bytes': '200', 'attack_type': 'DDoS', 'label': ''}
+2025-10-31 23:49:45,914 - INFO - Processed features (scaled): [[50.0, 0.001, 22.0, 21.0, 500.0, 20.0, 5000.0, 20.0, 5.0, 1000.0, 200.0, 1.0]]
+2025-10-31 23:49:45,916 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-10-31 23:49:45,917 - INFO - 127.0.0.1 - - [31/Oct/2025 23:49:45] "POST /predict HTTP/1.1" 200 -
+2025-11-05 16:47:43,749 - INFO - Loaded model and preprocessing objects successfully.
+2025-11-05 16:47:43,839 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-11-05 16:47:43,839 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-05 16:49:25,290 - INFO - 127.0.0.1 - - [05/Nov/2025 16:49:25] "OPTIONS /predict HTTP/1.1" 200 -
+2025-11-05 16:49:25,294 - INFO - Received request to /predict
+2025-11-05 16:49:25,294 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.08', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal', 'label': ''}
+2025-11-05 16:49:25,298 - INFO - Processed features (scaled): [[60.0, 0.08, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 2.0]]
+2025-11-05 16:49:25,345 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-11-05 16:49:25,346 - INFO - 127.0.0.1 - - [05/Nov/2025 16:49:25] "POST /predict HTTP/1.1" 200 -
+2025-11-05 17:00:35,677 - INFO - Loaded model and preprocessing objects successfully.
+2025-11-05 17:00:35,700 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-11-05 17:00:35,700 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-05 17:01:43,378 - INFO - 127.0.0.1 - - [05/Nov/2025 17:01:43] "OPTIONS /predict HTTP/1.1" 200 -
+2025-11-05 17:01:43,383 - INFO - Received request to /predict
+2025-11-05 17:01:43,384 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.08', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal', 'label': ''}
+2025-11-05 17:01:43,391 - INFO - Processed features (scaled): [[60.0, 0.08, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 2.0]]
+2025-11-05 17:01:43,395 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-11-05 17:01:43,396 - INFO - 127.0.0.1 - - [05/Nov/2025 17:01:43] "POST /predict HTTP/1.1" 200 -
+2025-11-05 17:03:41,716 - INFO - Loaded model and preprocessing objects successfully.
+2025-11-05 17:03:41,737 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-11-05 17:03:41,737 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-05 17:04:26,622 - INFO - 127.0.0.1 - - [05/Nov/2025 17:04:26] "OPTIONS /predict HTTP/1.1" 200 -
+2025-11-05 17:04:26,625 - INFO - Received request to /predict
+2025-11-05 17:04:26,626 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.08', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal', 'label': ''}
+2025-11-05 17:04:26,633 - INFO - Processed features (scaled): [[60.0, 0.08, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 2.0]]
+2025-11-05 17:04:26,638 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-11-05 17:04:26,638 - INFO - 127.0.0.1 - - [05/Nov/2025 17:04:26] "POST /predict HTTP/1.1" 200 -
+2025-11-05 17:46:09,793 - INFO - 127.0.0.1 - - [05/Nov/2025 17:46:09] "OPTIONS /predict HTTP/1.1" 200 -
+2025-11-05 17:46:09,799 - INFO - Received request to /predict
+2025-11-05 17:46:09,800 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.08', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets/s': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal'}
+2025-11-05 17:46:09,811 - INFO - Processed features (scaled): [[60.0, 0.08, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 2.0]]
+2025-11-05 17:46:09,815 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-11-05 17:46:09,816 - INFO - 127.0.0.1 - - [05/Nov/2025 17:46:09] "POST /predict HTTP/1.1" 200 -
+2025-11-05 17:47:07,084 - INFO - 127.0.0.1 - - [05/Nov/2025 17:47:07] "OPTIONS /predict HTTP/1.1" 200 -
+2025-11-05 17:47:07,090 - INFO - Received request to /predict
+2025-11-05 17:47:07,090 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.08', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets/s': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal'}
+2025-11-05 17:47:07,096 - INFO - Processed features (scaled): [[60.0, 0.08, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 2.0]]
+2025-11-05 17:47:07,099 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-11-05 17:47:07,100 - INFO - 127.0.0.1 - - [05/Nov/2025 17:47:07] "POST /predict HTTP/1.1" 200 -
+2025-11-05 17:47:08,826 - INFO - Received request to /predict
+2025-11-05 17:47:08,827 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.08', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets/s': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal'}
+2025-11-05 17:47:08,843 - INFO - Processed features (scaled): [[60.0, 0.08, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 2.0]]
+2025-11-05 17:47:08,846 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-11-05 17:47:08,847 - INFO - 127.0.0.1 - - [05/Nov/2025 17:47:08] "POST /predict HTTP/1.1" 200 -
+2025-11-05 17:48:11,597 - INFO - 127.0.0.1 - - [05/Nov/2025 17:48:11] "OPTIONS /predict HTTP/1.1" 200 -
+2025-11-05 17:48:11,603 - INFO - Received request to /predict
+2025-11-05 17:48:11,604 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.08', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets/s': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal'}
+2025-11-05 17:48:11,610 - INFO - Processed features (scaled): [[60.0, 0.08, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 2.0]]
+2025-11-05 17:48:11,613 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-11-05 17:48:11,613 - INFO - 127.0.0.1 - - [05/Nov/2025 17:48:11] "POST /predict HTTP/1.1" 200 -
+2025-11-05 17:48:12,774 - INFO - Received request to /predict
+2025-11-05 17:48:12,774 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.08', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets/s': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal'}
+2025-11-05 17:48:12,780 - INFO - Processed features (scaled): [[60.0, 0.08, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 2.0]]
+2025-11-05 17:48:12,782 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-11-05 17:48:12,783 - INFO - 127.0.0.1 - - [05/Nov/2025 17:48:12] "POST /predict HTTP/1.1" 200 -
+2025-11-05 17:48:13,691 - INFO - Received request to /predict
+2025-11-05 17:48:13,691 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.08', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets/s': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal'}
+2025-11-05 17:48:13,697 - INFO - Processed features (scaled): [[60.0, 0.08, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 2.0]]
+2025-11-05 17:48:13,699 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-11-05 17:48:13,700 - INFO - 127.0.0.1 - - [05/Nov/2025 17:48:13] "POST /predict HTTP/1.1" 200 -
+2025-11-05 17:48:37,920 - INFO - 127.0.0.1 - - [05/Nov/2025 17:48:37] "OPTIONS /predict HTTP/1.1" 200 -
+2025-11-05 17:48:37,925 - INFO - Received request to /predict
+2025-11-05 17:48:37,925 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.08', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets/s': '100', 'total_fwd_packets': '10', 'total_bwd_packets': '8', 'sub_flow_fwd_bytes': '1500', 'sub_flow_bwd_bytes': '1200', 'attack_type': 'Normal'}
+2025-11-05 17:48:37,931 - INFO - Processed features (scaled): [[60.0, 0.08, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 2.0]]
+2025-11-05 17:48:37,933 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-11-05 17:48:37,934 - INFO - 127.0.0.1 - - [05/Nov/2025 17:48:37] "POST /predict HTTP/1.1" 200 -
+2025-11-05 18:01:46,002 - INFO - Loaded model and preprocessing objects successfully.
+2025-11-05 18:01:46,026 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-11-05 18:01:46,026 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-05 18:21:25,570 - INFO - Loaded model and preprocessing objects successfully.
+2025-11-05 18:21:25,594 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-11-05 18:21:25,594 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-05 18:26:53,483 - INFO - 127.0.0.1 - - [05/Nov/2025 18:26:53] "OPTIONS /predict HTTP/1.1" 200 -
+2025-11-05 18:26:53,488 - INFO - Received request to /predict
+2025-11-05 18:26:53,489 - INFO - Request JSON: {'packet_length': '60', 'duration': '0.08', 'source_port': '443', 'destination_port': '55678', 'bytes_sent': '300', 'bytes_received': '250', 'flow_packets': '100', 'total_forward_packets': '10', 'total_backward_packets': '8', 'sub_flow_forward_bytes': '1500', 'sub_flow_backward_bytes': '1200'}
+2025-11-05 18:26:53,517 - INFO - Processed features (scaled): [[60.0, 0.08, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 0.0]]
+2025-11-05 18:26:53,521 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
+2025-11-05 18:26:53,522 - INFO - 127.0.0.1 - - [05/Nov/2025 18:26:53] "POST /predict HTTP/1.1" 200 -

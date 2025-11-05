@@ -10,229 +10,101 @@ const InputForm = () => {
     bytes_sent: "",
     bytes_received: "",
     flow_packets: "",
-    total_fwd_packets: "",
-    total_bwd_packets: "",
-    sub_flow_fwd_bytes: "",
-    sub_flow_bwd_bytes: "",
-    attack_type: "Normal", // Default value
-    label: "",
+    total_forward_packets: "",
+    total_backward_packets: "",
+    sub_flow_forward_bytes: "",
+    sub_flow_backward_bytes: "",
   });
 
-  const [response, setResponse] = useState(null); // State to store API response
-  const [isLoading, setIsLoading] = useState(false); // State to show loading indicator
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
 
-  // Handle form field changes
-
-  // Handle form field changes
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Handle form submission
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsLoading(true); // Show loading state
-    // Call an API or function to process the data (e.g., submit the data to the backend)
-    console.log(formData);
-    // Example: You can use fetch or axios to send data to the backend
+    setLoading(true);
+    setResult(null);
+
     try {
-      const res = await axios.post("http://localhost:5002/predict", formData, {
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
-      setResponse(res.data); // Save the response to state
-      console.log("Server response:", res.data);
+      const response = await axios.post("http://127.0.0.1:5002/predict", formData);
+      setResult(response.data);
     } catch (error) {
-      console.error("Error submitting data:", error);
-      setResponse("Error occurred while processing the request.");
+      console.error(error);
+      setResult({ prediction: "Error", probability: "N/A" });
     } finally {
-      setIsLoading(false); // Hide loading state
+      setLoading(false);
     }
   };
 
   return (
-    <div className="bg-white text-gray-800 p-6 rounded-lg shadow-lg max-w-3xl w-full">
-    <form onSubmit={handleSubmit} id="model-input-form" className="space-y-4 font-sans">
-      <br></br>
-      <div className="grid grid-cols-3 gap-4">
-        <div>
-          <label htmlFor="packet_length">Packet Length:</label>
-          <input
-            type="number"
-            id="packet_length"
-            name="packet_length"
-            value={formData.packet_length}
-            onChange={handleChange}
-            required
-            className="border p-2 w-full"
-          />
-        </div>
-        <div>
-          <label htmlFor="duration">Duration:</label>
-          <input
-            type="number"
-            id="duration"
-            name="duration"
-            value={formData.duration}
-            onChange={handleChange}
-            required
-            className="border p-2 w-full"
-          />
-        </div>
-        <div>
-          <label htmlFor="source_port">Source Port:</label>
-          <input
-            type="number"
-            id="source_port"
-            name="source_port"
-            value={formData.source_port}
-            onChange={handleChange}
-            required
-            className="border p-2 w-full"
-          />
-        </div>
+    <div className="w-full">
+      <h2 className="text-2xl font-bold mb-6 text-green-400 text-center">
+        Network Data Input
+      </h2>
 
-        <div>
-          <label htmlFor="destination_port">Destination Port:</label>
-          <input
-            type="number"
-            id="destination_port"
-            name="destination_port"
-            value={formData.destination_port}
-            onChange={handleChange}
-            required
-            className="border p-2 w-full"
-          />
-        </div>
-        <div>
-          <label htmlFor="bytes_sent">Bytes Sent:</label>
-          <input
-            type="number"
-            id="bytes_sent"
-            name="bytes_sent"
-            value={formData.bytes_sent}
-            onChange={handleChange}
-            required
-            className="border p-2 w-full"
-          />
-        </div>
-        <div>
-          <label htmlFor="bytes_received">Bytes Received:</label>
-          <input
-            type="number"
-            id="bytes_received"
-            name="bytes_received"
-            value={formData.bytes_received}
-            onChange={handleChange}
-            required
-            className="border p-2 w-full"
-          />
-        </div>
+      {/* Form Grid */}
+      <form
+        onSubmit={handleSubmit}
+        id="model-input-form"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6"
+      >
+        {[
+          { label: "Packet Length", name: "packet_length" },
+          { label: "Duration", name: "duration" },
+          { label: "Source Port", name: "source_port" },
+          { label: "Destination Port", name: "destination_port" },
+          { label: "Bytes Sent", name: "bytes_sent" },
+          { label: "Bytes Received", name: "bytes_received" },
+          { label: "Flow Packets/s", name: "flow_packets" },
+          { label: "Total Forward Packets", name: "total_forward_packets" },
+          { label: "Total Backward Packets", name: "total_backward_packets" },
+          { label: "Sub Flow Forward Bytes", name: "sub_flow_forward_bytes" },
+          { label: "Sub Flow Backward Bytes", name: "sub_flow_backward_bytes" },
+        ].map((field) => (
+          <div key={field.name} className="w-full">
+            <label className="block text-sm font-medium text-gray-300 mb-1">
+              {field.label}
+            </label>
+            <input
+              type="number"
+              name={field.name}
+              value={formData[field.name]}
+              onChange={handleChange}
+              required
+              className="input text-center"
+              placeholder={`Enter ${field.label}`}
+            />
+          </div>
+        ))}
 
-        <div>
-          <label htmlFor="flow_packets">Flow Packets/s:</label>
-          <input
-            type="number"
-            id="flow_packets"
-            name="flow_packets"
-            value={formData.flow_packets}
-            onChange={handleChange}
-            required
-            className="border p-2 w-full"
-          />
-        </div>
-        <div>
-          <label htmlFor="total_fwd_packets">Total Forward Packets:</label>
-          <input
-            type="number"
-            id="total_fwd_packets"
-            name="total_fwd_packets"
-            value={formData.total_fwd_packets}
-            onChange={handleChange}
-            required
-            className="border p-2 w-full"
-          />
-        </div>
-        <div>
-          <label htmlFor="total_bwd_packets">Total Backward Packets:</label>
-          <input
-            type="number"
-            id="total_bwd_packets"
-            name="total_bwd_packets"
-            value={formData.total_bwd_packets}
-            onChange={handleChange}
-            required
-            className="border p-2 w-full"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="sub_flow_fwd_bytes">Sub Flow Forward Bytes:</label>
-          <input
-            type="number"
-            id="sub_flow_fwd_bytes"
-            name="sub_flow_fwd_bytes"
-            value={formData.sub_flow_fwd_bytes}
-            onChange={handleChange}
-            required
-            className="border p-2 w-full"
-          />
-        </div>
-        <div>
-          <label htmlFor="sub_flow_bwd_bytes">Sub Flow Backward Bytes:</label>
-          <input
-            type="number"
-            id="sub_flow_bwd_bytes"
-            name="sub_flow_bwd_bytes"
-            value={formData.sub_flow_bwd_bytes}
-            onChange={handleChange}
-            required
-            className="border p-2 w-full"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="attack_type">Attack Type:</label>
-          <select
-            id="attack_type"
-            name="attack_type"
-            value={formData.attack_type}
-            onChange={handleChange}
-            className="border p-2 w-full"
-          >
-            <option value="DDoS">DDoS</option>
-            <option value="Brute Force">Brute Force</option>
-            <option value="Normal">Normal</option>
-            <option value="Ransomware">Ransomware</option>
-          </select>
-        </div>
-      </div>
-
-      <div className="text-center mt-4">
+        <div className="col-span-full flex justify-center mt-8">
           <button
             type="submit"
-            className="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition duration-200"
+            className="btn text-lg px-10 py-3 shadow-md shadow-green-500/30 bg-green-600 hover:bg-green-700 text-white rounded-xl"
           >
-            {isLoading ? "Loading..." : "Submit"}
+            {loading ? "Loading..." : "Predict Threat"}
           </button>
         </div>
-    </form>
+      </form>
 
-    {/* Display the response */}
-    {response && (
-        <div className="mt-6 p-4 border rounded-lg bg-gray-100">
-          <h2 className="text-lg font-semibold mb-2">Result:</h2>
-          {response.error ? (
-            <p className="text-red-500">{response.error}</p>
+      {/* Prediction Result */}
+      {result && (
+        <div className="mt-10 w-full text-center p-6 bg-gray-800 border border-gray-700 rounded-xl">
+          <h2 className="text-xl font-semibold text-green-400 mb-3">
+            Prediction Result
+          </h2>
+          {result.error ? (
+            <p className="text-red-400">{result.error}</p>
           ) : (
-            <>
-              <p><strong>Prediction:</strong> {response.prediction}</p>
-            </>
+            <p className="text-gray-200 text-lg">
+              <strong>Prediction:</strong>{" "}
+              <span className="text-green-400 font-semibold">
+                {result.prediction}
+              </span>
+            </p>
           )}
         </div>
       )}

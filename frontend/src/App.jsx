@@ -1,23 +1,25 @@
-import React, { useState } from "react";
+import React from "react";
 import InputForm from "./components/InputForm";
-import ResultCard from "./components/ResultCard";
 
-const App = () => {
-  const [response, setResponse] = useState(null);
-  const [isLoading, setIsLoading] = useState(false); // State to track loading
-
+export default function App() {
   return (
-    <div
-    className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-gray-500 text-white p-6">
-      <h1 className="text-2xl font-bold text-blue-800 text-center mb-4">Cyber Attack Predictor</h1>
-      <InputForm setResponse={setResponse} setIsLoading={setIsLoading} />
-      {isLoading ? (
-        <p className="text-center text-gray-500">Loading...</p>
-      ) : response && (
-        <ResultCard prediction={response.prediction} probability={response.probability} />
-      )}
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-gray-900 via-black to-gray-800 text-gray-100 px-4">
+      {/* Header */}
+      <div className="text-center mb-10">
+        <h1 className="text-4xl font-bold text-green-400 mb-2">
+          Cyber Threat Detection
+        </h1>
+        <p className="text-gray-400 text-lg">
+          Detect the threat, defeat the attack.
+        </p>
+      </div>
+
+      {/* Centered Card Section */}
+      <div className="w-full max-w-5xl flex justify-center">
+        <div className="card w-full md:w-4/5 lg:w-3/4">
+          <InputForm />
+        </div>
+      </div>
     </div>
   );
-};
-
-export default App;
+}

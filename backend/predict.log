@@ -503,3 +503,15 @@ Feature names unseen at fit time:
 2025-11-05 18:26:53,517 - INFO - Processed features (scaled): [[60.0, 0.08, 443.0, 55678.0, 300.0, 250.0, 100.0, 10.0, 8.0, 1500.0, 1200.0, 0.0]]
 2025-11-05 18:26:53,521 - INFO - Prediction response: {'prediction': 'Brute Force', 'type': 'Attack Detected (Brute Force)', 'probability': 1.0}
 2025-11-05 18:26:53,522 - INFO - 127.0.0.1 - - [05/Nov/2025 18:26:53] "POST /predict HTTP/1.1" 200 -
+2025-11-05 21:09:31,002 - INFO - Loaded model and preprocessing objects successfully.
+2025-11-05 21:09:31,114 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.3:5002
+2025-11-05 21:09:31,114 - INFO - [33mPress CTRL+C to quit[0m
+2025-11-05 21:12:58,901 - INFO - 127.0.0.1 - - [05/Nov/2025 21:12:58] "OPTIONS /predict HTTP/1.1" 200 -
+2025-11-05 21:12:58,906 - INFO - Received request to /predict
+2025-11-05 21:12:58,907 - INFO - Request JSON: {'packet_length': '500', 'duration': '0.005', 'source_port': '80', 'destination_port': '443', 'bytes_sent': '200000', 'bytes_received': '150000', 'flow_packets': '10000', 'total_forward_packets': '500', 'total_backward_packets': '400', 'sub_flow_forward_bytes': '400000', 'sub_flow_backward_bytes': '380000'}
+2025-11-05 21:12:58,921 - INFO - Processed features (scaled): [[500.0, 0.005, 80.0, 443.0, 200000.0, 150000.0, 10000.0, 500.0, 400.0, 400000.0, 380000.0, 0.0]]
+2025-11-05 21:12:58,973 - INFO - Prediction response: {'prediction': 'DDoS', 'type': 'Attack Detected (DDoS)', 'probability': 1.0}
+2025-11-05 21:12:58,974 - INFO - 127.0.0.1 - - [05/Nov/2025 21:12:58] "POST /predict HTTP/1.1" 200 -

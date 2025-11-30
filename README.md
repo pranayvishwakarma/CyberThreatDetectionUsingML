@@ -1,205 +1,246 @@
-Cyber Threat Detection Machine Learning Project
+Cyber Threat Detection Using Machine Learning
+
+A Machine Learning–powered system to detect cyber threats in network traffic using a Random Forest classifier and a web interface built with React.js and Flask.
 
 Overview
 
-This project focuses on detecting cyber threats using machine learning techniques. By analyzing network traffic data, the model aims to identify and classify different types of cyber-attacks such as DDoS, Ransomware, and Normal traffic. The dataset contains various network attributes such as packet length, protocol type, and traffic flow metrics to help the model distinguish between normal and malicious activities.
+This project focuses on detecting cyber threats using machine learning techniques. By analyzing network traffic data, the system predicts whether the traffic is SAFE or ATTACK, and further identifies attack types such as:
+
+DDoS
+
+Brute Force
+
+Ransomware
+
+The dataset includes various network attributes such as packet length, duration, flow rate, bytes sent/received, and port details.
+The model is integrated with a Flask backend API and a React frontend UI for near real-time predictions.
 
 Problem Statement
 
-In today’s digital landscape, cyber-attacks are a significant concern for businesses and organizations. The goal of this project is to build a machine learning model that can analyze network traffic and identify potential cyber threats. By automating threat detection, this project helps to reduce the time and effort required for manual monitoring and improves network security.
+With the rise of complex cyber-attacks, manual monitoring is inefficient and slow.
+This project automates threat detection by:
 
-Dataset Description The dataset consists of network traffic logs with various features such as:
+Analyzing network traffic using ML
 
-Timestamp: Time of packet capture 
-Source_IP: The source IP address of the traffic 
-Destination_IP: The destination IP address 
-Protocol: Protocol used in the network communication (e.g., ICMP, UDP) 
-Packet_Length: Length of the packet 
-Bytes_Sent/Bytes_Received: The amount of data sent or received 
-Flow_Packets/s
-Flow_Bytes/s: 
-Flow metrics Attack_Type: The type of attack (DDoS, Ransomware, or Normal) 
-Each row is labeled with a Label that indicates whether the traffic is malicious or normal.
+Identifying malicious patterns
 
-Dataset name : cyberfeddefender_dataset.csv (located under 'data' subfolder inside backend project folder)
+Reducing manual effort and error
 
-Steps Involved 
+Improving overall network security
 
-1️⃣ Data Preprocessing Clean and process raw network traffic data. Handle missing values, duplicate entries, and outliers. Encode categorical variables like Protocol and Attack_Type. Normalize or scale continuous features.
+ Dataset Description
 
-2️⃣ Exploratory Data Analysis (EDA) Analyze the distribution of features. Visualize patterns to understand relationships between different network metrics and attack types. Identify correlations between features and the target variable (Label).
+Dataset Name: cyberfeddefender_dataset.csv
+Location: /backend/data/
 
-3️⃣ Model Development Train multiple machine learning models (e.g., Random Forest, XGBoost, SVM) to detect anomalies. Fine-tune the hyperparameters of the best-performing models. Evaluate models using metrics such as accuracy, precision, recall, and F1-score.
+Each row represents a network traffic entry with features such as:
 
-4️⃣ Model Deployment Once the best model is selected, it will be deployed as a web service. The model will be containerized using Docker for easy deployment and scaling.
+Timestamp
 
-The project consists of two major components:
+Source_IP, Destination_IP
 
-  1️⃣ Front end project
-  2️⃣ Back end project
+Protocol
 
-Frontend Project :
+Packet_Length
 
-Functionality: User interface to input Cyber Threat Detection features, submit the form, and get the predicted label for cyber attacks with probabilities from the backend.
-Technologies Used:
-HTML5
-React.js (useState hook, Axios for API calls)
-Backend Project
+Bytes_Sent / Bytes_Received
 
-Functionality: API for predicting cyber attack labels using a trained machine learning model.
+Flow_Packets/s, Flow_Bytes/s
 
-Technologies Used:
+Ports (Source/Destination)
 
-Python
-Flask (API to serve the model)
-Python Libraries: Flask, scikit-learn, pandas, numpy, matplotlib, pickle-mixin
-Other Tools: Pipenv for virtual environment management, Docker for containerization
-Scripts: notebook.ipynb, model.py, predict.py
+Attack_Type (Normal, DDoS, Ransomware)
 
-Frontend Setup:
+Label (0 = Normal, 1 = Attack)
 
-Steps to Set Up and Run the Frontend in local:
+Steps Involved
+1️.Data Preprocessing
 
-Open the project folder in Visual Studio Code.
-Click on Terminal->New Terminal from the menu on the top.
+Cleaned raw dataset
 
-Please proceed the following steps in the terminal (Navigate to the path of the project)
+Removed irrelevant columns
 
-Eg: (base) PS C:\Users\user1\OneDrive\Desktop\cyber-threat-detection-machine-learning-project> - By default the path of the project will be displayed.
+Scaled continuous features
 
-1. Install Required Software:
+Encoded categorical variables
 
-Install Node.js.
+2️. Exploratory Data Analysis
 
-Verify installation:
+Distribution plots
 
-  node -v
-  npm -v
+Correlation heatmaps
 
-2. Initialize the Project:
+Analysis of attack behavior patterns
 
-  Navigate to the frontend project directory
+3️. Model Development
 
-  cd frontend
+Tested multiple ML models:
+✔ Random Forest
+✔ Decision Tree
+✔ SVM
+✔ XGBoost
 
-3. Install dependencies:
+Final Model Used: Random Forest
 
-   npm install
+Applied SMOTE to handle class imbalance
 
-4. Run the Development Server:
+Evaluated using:
 
-  Start the React development server
+Accuracy
 
-  npm run dev
+Precision
 
-  The frontend application should now be accessible at http://localhost:5173
+Recall
 
-  ![image](https://github.com/user-attachments/assets/2980d05e-dc60-4763-8369-36540dd134a6)
+F1-Score
 
-  UI will look as follows:
+4️. Model Deployment
 
-  ![image](https://github.com/user-attachments/assets/9b875238-2d14-4fe3-a629-70c2945ee748)
+Model (model.pkl) and scaler (scaler.pkl) are loaded inside the Flask API
 
+Prediction happens through a POST request to /predict
 
-5. Key Dependencies:
+React frontend displays results instantly
 
-   React.js: User interface components
-   Axios: Library for making HTTP requests (for communicating with the Flask backend)
+Note: Docker is NOT used in this project.
+All deployment happens locally using Python + Node.js.
 
-   (Note: If any error related to axios library being not accessible, kindly run this command in the terminal:  npm install axios. Then run frontend app by providing npm run dev)
+Project Structure
+cyber-threat-detection/
+│
+├── frontend/      → React.js UI
+├── backend/       → Flask API + ML model
+│   ├── data/
+│   ├── model.py
+│   ├── predict.py
+│   ├── model.pkl
+│   ├── scaler.pkl
+│   └── features.pkl
+└── README.md
 
-Backend Setup:
+Frontend (React.js)
+✔ Functionality
 
-Follow below steps to run backend app.
+Input network parameters
 
-Click on Terminal->New Terminal from the menu on the top.
+Send API request to backend
 
-Please proceed the following steps in the terminal (Navigate to the path of the project)
+Display prediction, confidence, attack type, severity
 
-Eg: (base) PS C:\Users\user1\OneDrive\Desktop\cyber-threat-detection-machine-learning-project> - By default the path of the project will be displayed.
+Color-coded results (Green = SAFE, Red = ATTACK)
 
-Prerequesite : Install Required Software:
+✔ Technologies Used
 
-  Install Python (3.11 or later).
+React.js
 
-  Install pipenv using below command:
+Axios
 
-  pip install pipenv
-       
-1. Navigate to backend project folder
+HTML5, CSS3
 
-  cd backend
+Vite (Development server)
 
-2. Steps to Create Pipfile and Pipfile.lock
+▶ Frontend Setup
+cd frontend
+npm install
+npm run dev
 
-  pip install -r requirements.txt
 
-3. Verify the Pipenv Environment:
+Frontend runs at:
+ http://localhost:5173
 
-  Activate the virtual environment:
+ Backend (Flask + ML Model)
+✔ Functionality
 
-  pipenv shell
+Load ML model
 
-4. Confirm installation of dependencies:
+Preprocess input
 
-  pip list
+Predict SAFE/ATTACK
 
-5. Deactivate the environment when done
+Identify attack type using rule engine
 
-  exit
+Return JSON response
 
-6. Export Dependencies to Pipfile.lock:
+✔ Technologies Used
 
-The Pipfile.lock will be automatically generated when you run pipenv install.
-Verify that it exists in the backend directory.
+Python 3.x
 
-7. Steps to Dockerize the Backend
+Flask
 
-   Run the following command to build the Docker image: (from Dockerfile)
+Pandas
 
-   Don't miss the . in the end of the below command. It denotes current directory :)
+NumPy
 
-   docker build -t flask-predict-app .
+Scikit-learn
 
-   ![image](https://github.com/user-attachments/assets/5a9d6735-6cf9-4ac8-aa27-5f23303ae2ca)
+Imbalanced-learn (SMOTE)
 
+Pickle
 
-9. Run the Docker Container:
-   
-  Start the Flask app inside the container:
+▶ Backend Setup
+cd backend
+pip install -r requirements.txt
+python predict.py
 
-  docker run -p 5002:5002 flask-predict-app
 
-  ![image](https://github.com/user-attachments/assets/68088c08-fe2f-462f-8667-7a2888e93ad8)
+Backend runs at:
+ http://localhost:5002/predict
 
+▶ Testing API (Example using curl)
+curl -X POST http://localhost:5002/predict -H "Content-Type: application/json" -d {
+    "packet_length": 200,
+    "duration": 10,
+    "bytes_sent": 3000,
+    "bytes_received": 2000,
+    "flow_packets": 50
+}
 
-9. Test the backend API : Ensure the backend is running at
+Screenshots
 
-    http://localhost:5002
 
-   Use tools like Postman or the frontend React app to test the /predict endpoint.
 
-   Example SOAP UI test screenshot for Flask API:
+✔ Model training process
 
-   ![image](https://github.com/user-attachments/assets/c7b448b6-8920-4d30-b018-8e69e6d2d999)
+![alt text](image.png)
 
+✔ Flask server running
 
-SUB PROJECTS' STRUCTURE:
+![alt text](image-1.png)
 
-  ![image](https://github.com/user-attachments/assets/1cbdd7b2-d7d4-447e-8c82-afdf98e65ebe)
+✔ Prediction result
 
+![alt text](image-2.png)
 
-Future Enhancements:
+✔ UI input form
 
-1. React JS UI enhancements
-2. Model hyperparameter tuning to achieve greater accuracy
+![alt text](image-3.png)
 
-Wish you all the best :)
+✔ SAFE prediction example
 
+![alt text](image-4.png)
 
+✔ ATTACK prediction example
 
+![alt text](image-5.png)
 
-    
+✔ Error handling
+
+![alt text](image-6.png)
+
+Future Enhancements
+
+Improved UI/UX in React
+
+Higher accuracy with deep learning models
+
+Real-time packet capturing
+
+Integration with intrusion prevention systems
+
+Cloud deployment
+
+Visualization dashboards
+
 
 
 

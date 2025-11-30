@@ -1,128 +1,83 @@
-# model.py
-# -*- coding: utf-8 -*-
+
+# model.py - 
+
 import pandas as pd
-import numpy as np
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler, LabelEncoder
-from sklearn.svm import SVC
-from sklearn.metrics import classification_report, roc_auc_score
-from imblearn.over_sampling import SMOTE
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import classification_report, accuracy_score
+from sklearn.ensemble import RandomForestClassifier
 import pickle
-import os
 
-RND = 42
+
 DATA_PATH = "data/cyberfeddefender_dataset.csv"
+df = pd.read_csv(DATA_PATH)
 
-def load_and_preprocess(csv_path):
-    df = pd.read_csv(csv_path)
+print(" Processing dataset....")
 
-    # normalize column names
-    df.columns = df.columns.str.lower().str.replace(' ', '_')
+df.columns = df.columns.str.lower().str.replace(" ", "_")
 
-    # drop timestamp and IPs and other unnecessary raw columns
-    insignificant_columns = ['timestamp', 'source_ip', 'destination_ip', 'flow_bytes/s']
-    for c in insignificant_columns:
-        if c in df.columns:
-            df.drop(columns=[c], inplace=True)
+# Drop irrelevant columns
+df.drop(columns=["timestamp", "source_ip", "destination_ip", "protocol", "flags"], errors="ignore", inplace=True)
 
-    # ✨ Encode 'attack_type' if it exists
-    if 'attack_type' in df.columns:
-        le_attack = LabelEncoder()
-        df['attack_type'] = le_attack.fit_transform(df['attack_type'].astype(str))
-    else:
-        le_attack = None
+# Convert to BINARY classification (0 = Normal, 1 = Attack)
+df["label"] = df["attack_type"].apply(lambda x: 0 if x.lower() == "normal" else 1)
 
-    continuous_features = [
-        'packet_length', 'source_port', 'destination_port', 'bytes_sent', 'bytes_received',
-        'flow_packets/s', 'avg_packet_size', 'total_fwd_packets', 'total_bwd_packets',
-        'fwd_header_length', 'bwd_header_length', 'sub_flow_fwd_bytes', 'sub_flow_bwd_bytes'
-    ]
+# Feature selection
+features = [
+    "packet_length",
+    "duration",
+    "bytes_sent",
+    "bytes_received",
+    "flow_packets/s",
+    "total_fwd_packets",
+    "total_bwd_packets",
+    "sub_flow_fwd_bytes",
+    "sub_flow_bwd_bytes"
+]
 
-    continuous_features = [c for c in continuous_features if c in df.columns]
+X = df[features]
+y = df["label"]
 
-    scaler = StandardScaler()
-    if continuous_features:
-        df[continuous_features] = scaler.fit_transform(df[continuous_features])
+# Scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
 
-    cols_to_drop = ["inbound", "protocol", "bwd_header_length", "fwd_header_length", "flags", "avg_packet_size"]
-    cols_to_drop = [c for c in cols_to_drop if c in df.columns]
-    if cols_to_drop:
-        df = df.drop(columns=cols_to_drop)
-
-    if 'label' not in df.columns:
-        raise ValueError("Target column 'label' not found in dataset")
-
-    X = df.drop(columns=['label'])
-    y = df['label']
-
-    feature_names = X.columns.tolist()
-
-    return X, y, scaler, le_attack, feature_names
+# Stratified split
+X_train, X_test, y_train, y_test = train_test_split(
+    X_scaled, y, test_size=0.2, stratify=y, random_state=42
+)
 
 
-def train_and_save():
-    print("Loading and preprocessing dataset...")
-    X, y, scaler, le_attack, feature_names = load_and_preprocess(DATA_PATH)
 
-    # split
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=RND)
+from imblearn.over_sampling import SMOTE
 
-    print(f"Training samples: {len(X_train)}, Test samples: {len(X_test)}")
+# Handle class imbalance
+smote = SMOTE(random_state=42)
+X_train_balanced, y_train_balanced = smote.fit_resample(X_train, y_train)
 
-    # handle class imbalance
-    smote = SMOTE(random_state=RND)
-    X_res, y_res = smote.fit_resample(X_train, y_train)
+model = RandomForestClassifier(
+    n_estimators=400,
+    max_depth=14,
+    min_samples_leaf=3,
+    class_weight={0: 2, 1: 1},
+    random_state=42
+)
 
-    print("Resampled training shape:", X_res.shape, y_res.shape)
-
-    svc = SVC(kernel='poly', C=10, degree=3, gamma='auto', probability=True,
-              class_weight='balanced', random_state=RND)
-    svc.fit(X_res, y_res)
-
-    y_pred = svc.predict(X_test)
-    if hasattr(svc, "predict_proba"):
-        y_prob = svc.predict_proba(X_test)[:, 1]
-    else:
-        y_prob = None
-
-    print("Classification Report:\n", classification_report(y_test, y_pred))
-    if y_prob is not None:
-        try:
-            auc = roc_auc_score(y_test, y_prob)
-            print("AUC-ROC:", auc)
-        except Exception as e:
-            print("Could not compute AUC-ROC:", e)
-
-    # --- Saving section ---
-    out_dir = "."
-    print("Saving model and scaler to:", os.path.abspath(out_dir))
-
-    with open(os.path.join(out_dir, 'model.pkl'), 'wb') as f:
-        pickle.dump(svc, f)
-    print("✅ Model saved as model.pkl")
-
-    with open(os.path.join(out_dir, 'scaler.pkl'), 'wb') as f:
-        pickle.dump(scaler, f)
-    print("✅ Scaler saved as scaler.pkl")
-
-    # ✨ Save LabelEncoder if it was created
-    if le_attack is not None:
-        with open(os.path.join(out_dir, 'le_attack_type.pkl'), 'wb') as f:
-            pickle.dump(le_attack, f)
-        print("✅ LabelEncoder saved as le_attack_type.pkl")
-
-    # Save feature names
-    with open('feature_names.pkl', 'wb') as f:
-        pickle.dump(feature_names, f)
-    print("✅ Feature names saved as feature_names.pkl")
+model.fit(X_train_balanced, y_train_balanced)
 
 
-if __name__ == "__main__":
-    try:
-        print("🚀 Starting training and saving process...")
-        train_and_save()
-        print("🎉 Done! Model, Scaler, LabelEncoder, and feature names are saved.")
-    except Exception as e:
-        print("❌ ERROR OCCURRED:")
-        import traceback
-        traceback.print_exc()
+y_pred = model.predict(X_test)
+
+accuracy = accuracy_score(y_test, y_pred)
+print(f"\nMODEL ACCURACY: {accuracy * 100:.2f} %\n")
+
+print("Classification Report:")
+print(classification_report(y_test, y_pred, target_names=["Normal", "Attack"]))
+
+# Save model
+pickle.dump(model, open("model.pkl", "wb"))
+pickle.dump(scaler, open("scaler.pkl", "wb"))
+pickle.dump(features, open("features.pkl", "wb"))
+
+print("\n model saved.")
+

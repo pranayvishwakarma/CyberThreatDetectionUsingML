@@ -29,15 +29,32 @@ const InputForm = () => {
     setResult(null);
 
     try {
-      const response = await axios.post("http://127.0.0.1:5002/predict", formData);
+      const response = await axios.post(
+        "http://127.0.0.1:5002/predict",
+        formData
+      );
       setResult(response.data);
     } catch (error) {
       console.error(error);
-      setResult({ prediction: "Error", probability: "N/A" });
+
+      if (error.response && error.response.data) {
+        setResult(error.response.data);
+      } else {
+        setResult({
+          prediction: "Backend Error",
+          message: "Server not reachable",
+        });
+      }
     } finally {
       setLoading(false);
     }
   };
+
+  const isAttack =
+    result && result.prediction && result.prediction.includes("ATTACK");
+
+  const isInvalid =
+    result && result.prediction && result.prediction === "INVALID INPUT";
 
   return (
     <div className="w-full">
@@ -45,10 +62,9 @@ const InputForm = () => {
         Network Data Input
       </h2>
 
-      {/* Form Grid */}
+      {/* FORM */}
       <form
         onSubmit={handleSubmit}
-        id="model-input-form"
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6"
       >
         {[
@@ -90,21 +106,59 @@ const InputForm = () => {
         </div>
       </form>
 
-      {/* Prediction Result */}
+      {/* RESULT BOX */}
       {result && (
-        <div className="mt-10 w-full text-center p-6 bg-gray-800 border border-gray-700 rounded-xl">
+        <div
+          className={`mt-10 w-full text-center p-6 rounded-xl border ${
+            isAttack || isInvalid
+              ? "bg-red-900/30 border-red-600"
+              : "bg-green-900/20 border-green-600"
+          }`}
+        >
           <h2 className="text-xl font-semibold text-green-400 mb-3">
             Prediction Result
           </h2>
-          {result.error ? (
-            <p className="text-red-400">{result.error}</p>
-          ) : (
-            <p className="text-gray-200 text-lg">
-              <strong>Prediction:</strong>{" "}
-              <span className="text-green-400 font-semibold">
-                {result.prediction}
-              </span>
+
+          {/* INVALID INPUT */}
+          {isInvalid ? (
+            <p className="text-red-400 text-lg font-semibold">
+              ⚠️ {result.message}
             </p>
+          ) : result.prediction === "Backend Error" ? (
+            <p className="text-red-400 text-lg font-semibold">
+              ⚠️ {result.message}
+            </p>
+          ) : (
+            <>
+              <p className="text-lg mb-2">
+                <strong>Prediction:</strong>{" "}
+                <span
+                  className={`font-semibold ${
+                    isAttack || isInvalid ? "text-red-400" : "text-green-400"
+                  }`}
+                >
+                  {result.prediction}
+                </span>
+              </p>
+
+              {result.attack_type && result.attack_type !== "None" && (
+                <p className="text-gray-300 mb-2">
+                  <strong>Attack Type:</strong> {result.attack_type}
+                </p>
+              )}
+
+              {result.severity && result.severity !== "None" && (
+                <p className="text-gray-300 mb-2">
+                  <strong>Severity:</strong> {result.severity}
+                </p>
+              )}
+
+              {result.confidence !== undefined && (
+                <p className="text-gray-300">
+                  <strong>Confidence:</strong> {result.confidence}
+                </p>
+              )}
+            </>
           )}
         </div>
       )}
